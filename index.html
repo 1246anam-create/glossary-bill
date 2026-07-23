@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FreshMart - Grocery Billing System</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-brand">
+                <i class="fas fa-shopping-basket header-icon"></i>
+                <div>
+                    <h1>FreshMart Grocery</h1>
+                    <p class="header-tagline">Fresh & Quality Groceries</p>
+                </div>
+            </div>
+            <div class="header-contact">
+                <span><i class="fas fa-phone"></i> +1 234 567 8900</span>
+                <span><i class="fas fa-map-marker-alt"></i> 123 Main Street, City</span>
+            </div>
+        </header>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content">
+
+            <!-- LEFT PANEL -->
+            <section class="panel-left">
+
+                <!-- CUSTOMER INFO -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-user"></i>
+                        <h2>Customer Information</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-row two-cols">
+                            <div class="form-group">
+                                <label for="customerName">Customer Name</label>
+                                <input type="text" id="customerName" placeholder="Enter customer name" />
+                            </div>
+                            <div class="form-group">
+                                <label for="customerPhone">Phone Number</label>
+                                <input type="tel" id="customerPhone" placeholder="Enter phone number" />
+                            </div>
+                        </div>
+                        <div class="form-row two-cols">
+                            <div class="form-group">
+                                <label for="billNumber">Bill Number</label>
+                                <input type="text" id="billNumber" readonly />
+                            </div>
+                            <div class="form-group">
+                                <label for="billDate">Date & Time</label>
+                                <input type="text" id="billDate" readonly />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADD PRODUCT -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-cart-plus"></i>
+                        <h2>Add Product</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-row three-cols">
+                            <div class="form-group">
+                                <label for="productSelect">Product</label>
+                                <select id="productSelect">
+                                    <option value="">-- Select Product --</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="productQty">Quantity</label>
+                                <input type="number" id="productQty" min="1" value="1" placeholder="Qty" />
+                            </div>
+                            <div class="form-group">
+                                <label for="productPrice">Price ($)</label>
+                                <input type="number" id="productPrice" min="0" step="0.01" placeholder="0.00" />
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" id="addProductBtn">
+                            <i class="fas fa-plus-circle"></i> Add to Bill
+                        </button>
+                        <div id="validationMsg" class="validation-msg"></div>
+                    </div>
+                </div>
+
+                <!-- BILL TABLE -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-file-invoice"></i>
+                        <h2>Bill Items</h2>
+                        <span id="itemsCount" class="items-count-badge">0</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-wrapper">
+                            <table class="bill-table" id="billTable">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Product</th>
+                                        <th>Qty</th>
+                                        <th>Price ($)</th>
+                                        <th>Total ($)</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="billBody">
+                                    <tr class="empty-row">
+                                        <td colspan="6">No items added yet. Select a product above.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RIGHT PANEL -->
+            <section class="panel-right">
+
+                <!-- BILL SUMMARY -->
+                <div class="card summary-card">
+                    <div class="card-header">
+                        <i class="fas fa-calculator"></i>
+                        <h2>Bill Summary</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="form-row three-cols summary-inputs">
+                            <div class="form-group">
+                                <label for="discountPercent">Discount (%)</label>
+                                <input type="number" id="discountPercent" min="0" max="100" step="0.01" value="0" placeholder="0" />
+                            </div>
+                            <div class="form-group">
+                                <label for="discountAmountInput">Discount ($)</label>
+                                <input type="number" id="discountAmountInput" min="0" step="0.01" value="0" placeholder="0.00" />
+                            </div>
+                            <div class="form-group">
+                                <label for="taxPercent">Tax (%)</label>
+                                <input type="number" id="taxPercent" min="0" max="100" step="0.01" value="0" placeholder="0" />
+                            </div>
+                        </div>
+                        <div class="summary-row discount-row">
+                            <span>Discount</span>
+                            <span id="discountAmount">$0.00</span>
+                        </div>
+                        <div class="summary-row tax-row">
+                            <span>Tax Amount</span>
+                            <span id="taxAmount">$0.00</span>
+                        </div>
+                        <hr class="summary-divider" />
+                        <div class="summary-row grand-total">
+                            <span>Grand Total</span>
+                            <span id="grandTotal">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACTIONS -->
+                <div class="card actions-card">
+                    <div class="card-body actions-body">
+                        <button class="btn btn-success" id="printBtn">
+                            <i class="fas fa-print"></i> Print Bill
+                        </button>
+                        <button class="btn btn-danger" id="resetBtn">
+                            <i class="fas fa-trash-alt"></i> Clear / Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TIPS -->
+                <div class="card tips-card">
+                    <div class="card-body tips-body">
+                        <p><i class="fas fa-info-circle"></i> Select a product, set quantity & price, then click <strong>"Add to Bill"</strong>.</p>
+                        <p><i class="fas fa-percentage"></i> Enter discount & tax percentages to auto-calculate.</p>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="footer">
+            <p>&copy; <span id="year"></span> FreshMart Grocery. All rights reserved. | Grocery Billing System v1.0</p>
+        </footer>
+
+    </div>
+
+    <!-- ===== PRINT INVOICE (hidden) ===== -->
+    <div id="printArea" class="print-area">
+        <div class="print-invoice">
+            <div class="print-header">
+                <h2>FreshMart Grocery</h2>
+                <p>Fresh & Quality Groceries</p>
+                <p>123 Main Street, City | Phone: +1 234 567 8900</p>
+            </div>
+            <hr />
+            <div class="print-customer">
+                <div class="print-customer-left">
+                    <p><strong>Customer:</strong> <span id="printCustomerName"></span></p>
+                    <p><strong>Phone:</strong> <span id="printCustomerPhone"></span></p>
+                </div>
+                <div class="print-customer-right">
+                    <p><strong>Bill No:</strong> <span id="printBillNo"></span></p>
+                    <p><strong>Date:</strong> <span id="printBillDate"></span></p>
+                </div>
+            </div>
+            <hr />
+            <table class="print-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Price ($)</th>
+                        <th>Total ($)</th>
+                    </tr>
+                </thead>
+                <tbody id="printBody"></tbody>
+            </table>
+            <hr />
+            <div class="print-summary">
+                <div class="print-summary-row"><span>Subtotal:</span><span id="printSubtotal">$0.00</span></div>
+                <div class="print-summary-row"><span>Discount:</span><span id="printDiscount">$0.00</span></div>
+                <div class="print-summary-row"><span>Tax:</span><span id="printTax">$0.00</span></div>
+                <div class="print-summary-row print-grand"><span>Grand Total:</span><span id="printGrand">$0.00</span></div>
+            </div>
+            <div id="printAmountWords" class="print-amount-words"></div>
+            <hr />
+            <div class="print-footer">
+                <p>Thank you for shopping with us!</p>
+                <p>Visit again!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
